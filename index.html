@@ -2681,6 +2681,8 @@ html:not(.bg-deep):not(.night) .about .pf-progress { color: var(--ink); }
         'Architecture optimisée pour le référencement local sur tout le Lot-et-Garonne, données structurées Schema.org, FAQ et prise de contact directe.'
       ],
       meta: [['Statut', 'Site en ligne'], ['Localisation', 'Villeneuve-sur-Lot (47)'], ['Services', 'Création de site, SEO local, performance'], ['Stack', 'HTML, CSS, JavaScript']],
+      link: 'alliance-des-saveurs/',
+      linkText: 'Voir la fiche projet',
       live: 'https://www.lalliancedessaveurs.fr/'
     }
   };
@@ -2698,8 +2700,11 @@ html:not(.bg-deep):not(.night) .about .pf-progress { color: var(--ink); }
     document.getElementById('dlg-title').textContent = c.title;
     document.getElementById('dlg-door').hidden = !c.cooler;
     const ctaParts = [];
-    if (c.live) ctaParts.push(`<a class="case-cta" href="${c.live}" target="_blank" rel="noopener noreferrer"><span>Voir le site en ligne</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11L11 5M6 5h5v5"/></svg></i></a>`);
-    if (c.link) ctaParts.push(`<a class="live-link" href="${c.link}" target="_blank" rel="noopener noreferrer">${c.linkText || 'Code sur GitHub'}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>`);
+    if (c.link) {
+      const ext = /^https?:/.test(c.link);
+      ctaParts.push(`<a class="case-cta" href="${c.link}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}><span>${c.linkText || 'Voir la fiche projet'}</span><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>`);
+    }
+    if (c.live) ctaParts.push(`<a class="live-link" href="${c.live}" target="_blank" rel="noopener noreferrer">Voir le site en ligne<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>`);
     if (!ctaParts.length) ctaParts.push(`<span class="soon-cta" role="note"><i aria-hidden="true"></i>Fiche projet</span>`);
     document.getElementById('dlg-text').innerHTML = c.text.map(t => `<p>${t}</p>`).join('') + `<p class="dlg-cta">${ctaParts.join('')}</p>`;
     document.getElementById('dlg-meta').innerHTML = c.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
