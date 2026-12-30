@@ -2680,7 +2680,7 @@ html:not(.bg-deep):not(.night) .about .pf-progress { color: var(--ink); }
         'Site officiel pour une cheffe à domicile et traiteur événementiel à Villeneuve-sur-Lot (spécialités mauriciennes, espagnoles et cuisine fait maison).',
         'Architecture optimisée pour le référencement local sur tout le Lot-et-Garonne, données structurées Schema.org, FAQ et prise de contact directe.'
       ],
-      meta: [['Statut', 'Site en ligne'], ['Localisation', 'Villeneuve-sur-Lot (47)'], ['Services', 'Création de site, SEO local, performance'], ['Stack', 'HTML, CSS, JavaScript']],
+      meta: [['Client', 'M.M L\'Alliance des Saveurs'], ['Discipline', 'Site vitrine & SEO local'], ['Services', 'Design web, développement, SEO']],
       link: 'alliance-des-saveurs/',
       linkText: 'Voir la fiche projet',
       live: 'https://www.lalliancedessaveurs.fr/'
@@ -2708,7 +2708,7 @@ html:not(.bg-deep):not(.night) .about .pf-progress { color: var(--ink); }
     if (!ctaParts.length) ctaParts.push(`<span class="soon-cta" role="note"><i aria-hidden="true"></i>Fiche projet</span>`);
     document.getElementById('dlg-text').innerHTML = c.text.map(t => `<p>${t}</p>`).join('') + `<p class="dlg-cta">${ctaParts.join('')}</p>`;
     document.getElementById('dlg-meta').innerHTML = c.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-    dThumb.innerHTML = ''; const src = card.querySelector('img.t-img:not(.t-hover)'); if (src) { const w = document.createElement('img'); w.className = 'dlg-wash'; w.src = src.currentSrc || src.src || src.dataset.src || ''; w.alt = ''; w.setAttribute('aria-hidden', 'true'); dThumb.appendChild(w); } const clone = card.querySelector('.thumb').cloneNode(true); clone.querySelector('.open-hint')?.remove(); clone.querySelector('.cooler-badge')?.remove(); clone.querySelectorAll('.t-hover').forEach(v => v.remove()); clone.removeAttribute('style'); dThumb.appendChild(clone);
+    dThumb.innerHTML = ''; const src = card.querySelector('img.t-img:not(.t-hover)'); if (src) { const realSrc = src.currentSrc || src.src || src.dataset.src || ''; if (!src.src && realSrc) src.src = realSrc; const w = document.createElement('img'); w.className = 'dlg-wash'; w.src = realSrc; w.alt = ''; w.setAttribute('aria-hidden', 'true'); dThumb.appendChild(w); } const clone = card.querySelector('.thumb').cloneNode(true); clone.querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); clone.querySelector('.open-hint')?.remove(); clone.querySelector('.cooler-badge')?.remove(); clone.querySelectorAll('.t-hover').forEach(v => v.remove()); clone.removeAttribute('style'); dThumb.appendChild(clone);
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   }));
   const closeDlg = () => { if (dlg.open) dlg.close(); };
@@ -2806,7 +2806,7 @@ html:not(.bg-deep):not(.night) .about .pf-progress { color: var(--ink); }
 
 })();
 </script>
-<div class="case-cursor" aria-hidden="true"><span class="cc-ring"></span><span class="cc-label"><em>View</em></span></div>
+<div class="case-cursor" aria-hidden="true"><span class="cc-ring"></span><span class="cc-label"><em>Voir</em></span></div>
 <style>
 @media (hover: hover) and (pointer: fine) {
   #work .card, #work .card * { cursor: none; }
