@@ -2247,6 +2247,7 @@ html:not(.bg-deep):not(.night) .about .pf-progress { color: var(--ink); }
   (() => {
     const media = document.getElementById('reel-media'), slot = document.getElementById('reel-slot'), ph = slot.querySelector('.reel-slot-ph');
     const stage = document.getElementById('stage'), video = document.getElementById('reel-video'), slidesEl = document.getElementById('slides');
+    if (!video || !media || !stage) return;
     // Until a showreel file exists, play a reel built from the project thumbnails
     let slideTimer = null;
     const useSlides = () => {
@@ -3414,7 +3415,7 @@ html:not(.bg-deep):not(.night) .about .pf-progress { color: var(--ink); }
   }
   addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(upd);} },{passive:true});
   addEventListener('resize',upd); upd();
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ e[0].isIntersecting? (v.play()||{catch:function(){}}).catch(function(){}) : v.pause(); }).observe(f); }
+  if(v && 'IntersectionObserver' in window){ new IntersectionObserver(function(e){ e[0].isIntersecting? (v.play()||{catch:function(){}}).catch(function(){}) : v.pause(); }).observe(f); }
 })();
 </script>
 <script>
