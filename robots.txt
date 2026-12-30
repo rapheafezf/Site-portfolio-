@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # À remplacer par votre vrai domaine lors de la mise en ligne
-Sitemap: https://raphaelbourguet.fr/sitemap.xml
+Sitemap: https://raphaelbourguet.com/sitemap.xml
